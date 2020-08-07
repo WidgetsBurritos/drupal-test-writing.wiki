@@ -176,9 +176,10 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     +++ Actual
     @@ @@
      Array (
-    -    &#039;#markup&#039; =&gt; &#039;You are logged in.&lt;br&gt;You are
-    special.&lt;br&gt;You have yet another privilege.&#039;
-    +    &#039;#markup&#039; =&gt; &#039;You are logged in.&#039;
+    -    '#markup' => 'You are logged in.<br>You are special.<br>You have yet
+    another privilege.'
+    +    '#markup' => 'You are logged in.'
+     )
     ```
     
     - We aren't seeing any exceptions thrown or error messages, but we are expecting to have 3 messages for admin users, but we only have 1 showing up. 
