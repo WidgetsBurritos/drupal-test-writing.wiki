@@ -95,7 +95,7 @@ If it doesn't please ensure you followed all of the steps in the [Getting Starte
 ## Part 2: The JavaScript Test
 ### Problem Statement
 
-As you continue to look at your module, you notice that the admin form has some custom javascript functionality execute when the checkbox is toggle. You determine that this behavior really needs to be tested. So you opt to build a test in Nightwatch.js. Whoa! There aren't a whole lot of Drupal devs doing that yet. You're ahead of the curve on this one.
+As you continue to look at your module, you notice that the admin form has some custom javascript functionality execute when the checkbox is toggled that changes the color of the text label. Obviously functionality this important really needs to be tested. So you opt to build a test in Nightwatch.js. Whoa! There aren't a whole lot of Drupal devs doing that yet. You're ahead of the curve on this one.
 
 ### Running the Tests
 
