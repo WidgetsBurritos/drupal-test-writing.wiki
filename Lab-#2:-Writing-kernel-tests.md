@@ -46,7 +46,9 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     ```
 3. Let's verify we can actually run this test:
     ```shell
-    php ./web/core/scripts/run-tests.sh --color --verbose --class 'Drupal\Tests\my_testing_module\Kernel\Controller\MyMessageControllerTest'
+    ddev ssh
+    cd /var/www/html
+    php web/core/scripts/run-tests.sh --color --verbose --sqlite /tmp/a.sqlite --non-html --class 'Drupal\Tests\my_testing_module\Kernel\Controller\MyMessageControllerTest'
     ```
 
     If everything is set up correctly we should see: 
