@@ -1,10 +1,10 @@
 ## Problem Statement
 
-In [Lab 1](./Lab-%231:--Writing-unit-tests) you fixed an issue with [_MyMessageController_](/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php) and added some basic unit test coverage to confirm the correct string was returned to the user. While you were fixing the code, you noticed the controller conditionally writes messages to the system log through a custom logging service, if that feature is turned on in the admin panel. You want to verify that your controller and logging service are working together as expected in these various conditions.
+In [Lab 1](./Lab-%231:--Writing-unit-tests) you fixed an issue with [_MyMessageController::getMessageForUser()_](/WidgetsBurritos/drupal-test-writing/blob/2b8faa8f753ea8bf4c2885fd934bd36ea67a296a/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php#L82-L108) and added some basic unit test coverage to confirm the correct string was returned to the user. While you were fixing the code, you noticed the controller conditionally writes messages to the system log through a custom logging service, if that feature is turned on in the admin panel. You want to verify that your controller and logging service are working together as expected in these various conditions.
 
 ## The Decision: Write a Kernel Test
 
-For this, you will need an integration test to confirm [_`MyMessageController`_](/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php) and [_`MyLogger`_](/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/src/Logger/MyLogger.php) are all working correctly together. You decide to use a kernel test here. Another smart choice!
+For this, you will need an integration test to confirm [_`MyMessageController::getMessageForUser()`_](/WidgetsBurritos/drupal-test-writing/blob/2b8faa8f753ea8bf4c2885fd934bd36ea67a296a/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php#L82-L108) and [_`MyLogger::log()`_](/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/src/Logger/MyLogger.php#L30-L42) are all working correctly together. You decide to use a kernel test here. Another smart choice!
 
 We want to add kernel tests to cover the following eight scenarios (Don't worry. It sounds like a lot, but once we figure out one, the rest is mostly just copy/paste with minor tweaks):
 1. Tests admin user messages are properly logged if logging enabled.
