@@ -104,7 +104,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
           label: 'Log Users?'
     ```
     
-    If we rerun the tests now, it will fail again, but this time, it will because this is a "Risky Test". This just means that there are no assertions in your test, at the moment, which is fine.  
+10. If we rerun the tests now, it will fail again, but this time, it will because this is a "Risky Test". This just means that there are no assertions in your test, at the moment, which is fine.  
     
     ```
     ---- Drupal\Tests\my_testing_module\Kernel\Controller\MyMessageControllerTest ----
@@ -117,7 +117,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
         /var/www/html/vendor/phpunit/phpunit/src/Framework/TestResult.php:890
     ```
 
-10. Next, we want to attempt to create an admin user. To add users in entity tests, we have a few different ways of doing it. We can either swap `KernelTestBase` to `EntityKernelTestBase` and use methods there to do it, or we can make use of the [`UserCreationTrait`](https://api.drupal.org/api/drupal/core%21modules%21user%21tests%21src%21Traits%21UserCreationTrait.php/trait/UserCreationTrait/8.7.x) provided by core. Since users are the only entities we'll be working with we'll stick with the Trait for now, but you should definitely experiment with `EntityKernelTestBase` in the future. 
+11. Next, we want to attempt to create an admin user. To add users in entity tests, we have a few different ways of doing it. We can either swap `KernelTestBase` to `EntityKernelTestBase` and use methods there to do it, or we can make use of the [`UserCreationTrait`](https://api.drupal.org/api/drupal/core%21modules%21user%21tests%21src%21Traits%21UserCreationTrait.php/trait/UserCreationTrait/8.7.x) provided by core. Since users are the only entities we'll be working with we'll stick with the Trait for now, but you should definitely experiment with `EntityKernelTestBase` in the future. 
 
     - Add this `use` statement for the trait to the top of the file:
       ```php
@@ -134,7 +134,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
       $this->setUpCurrentUser(['uid' => 1]);
       $controller = MyMessageController::create($this->container);
       ```
-11. If we rerun the test again we should see an error like this:
+12. If we rerun the test again we should see an error like this:
     ```
     Caused by
     PDOException: SQLSTATE[HY000]: General error: 1 no such table:
@@ -142,7 +142,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
     ```
 
     While we installed the `dblog` module previously, we never actually created the database tables. 
-12. To create the `watchdog` table, add a `setUp()` method to our test class:
+13. To create the `watchdog` table, add a `setUp()` method to our test class:
 
     ```php
       /**
