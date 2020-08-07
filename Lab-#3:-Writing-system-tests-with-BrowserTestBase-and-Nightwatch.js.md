@@ -169,7 +169,7 @@ yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch
     // Confirm label contains correct CSS class.
     browser
       .assert.cssClassPresent('label[for=edit-log-users]', 'my-unchecked-class')
-      .assert.cssClassNotPresent('label[for=edit-log-users]', 'my-checked-class')
+      .assert.not.cssClassPresent('label[for=edit-log-users]', 'my-checked-class')
     ```
 8. Retrieve the state of the checkbox by executing a command directly in the browser and then asserting the value is `false`: 
      ```javascript
