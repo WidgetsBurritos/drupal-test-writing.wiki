@@ -119,7 +119,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
         /var/www/html/vendor/phpunit/phpunit/src/Framework/TestResult.php:890
     ```
 
-11. Next, we want to attempt to create an admin user. To add users in entity tests, we have a few different ways of doing it. We can either swap `KernelTestBase` to `EntityKernelTestBase` and use methods there to do it, or we can make use of the [`UserCreationTrait`](https://api.drupal.org/api/drupal/core%21modules%21user%21tests%21src%21Traits%21UserCreationTrait.php/trait/UserCreationTrait/8.7.x) provided by core. Since users are the only entities we'll be working with we'll stick with the Trait for now, but you should definitely experiment with `EntityKernelTestBase` in the future. 
+11. Next, we want to attempt to create an admin user. To add users in entity tests, we have a few different ways of doing it. We can either swap `KernelTestBase` to `EntityKernelTestBase` and use methods there to do it, or we can make use of the [`UserCreationTrait`](https://api.drupal.org/api/drupal/core%21modules%21user%21tests%21src%21Traits%21UserCreationTrait.php/trait/UserCreationTrait/9.0.x) provided by core. Since users are the only entities we'll be working with we'll stick with the Trait for now, but you should definitely experiment with `EntityKernelTestBase` in the future. 
 
     - Add this `use` statement for the trait to the top of the file:
       ```php
