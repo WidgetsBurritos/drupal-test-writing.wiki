@@ -10,7 +10,9 @@ Write some very simple acceptance tests with behat to prove this issue has been 
 Before we begin, let's ensure the existing test is working as expected. We can do so by running this command:
 
 ```bash
-BEHAT_PARAMS='{"extensions" : {"Behat\\MinkExtension" : {"base_url" : "http://localhost:8888"}}}' ./vendor/bin/behat
+ddev ssh
+cd /var/www/html
+behat features/drupal/cache.feature
 ```
 
 The response should contain the following text:
