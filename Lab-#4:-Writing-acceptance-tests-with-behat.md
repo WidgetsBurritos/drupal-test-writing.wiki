@@ -1,6 +1,6 @@
 ## Problem Statement
 
-Your stakeholders weren't extremely thrilled to find out your system had these security vulnerabilities. They want to be assured that this won't happen again, but since they aren't developers, they don't understand PHP-based or Javascript-based tests.
+Your stakeholders weren't extremely thrilled to find out your system had these security vulnerabilities. This has caused bad publicity for the company, and they want to be assured that this won't happen again. But since they aren't developers, they don't understand PHP-based or Javascript-based tests.
 
 ## The Decision: Write User Acceptance Tests
 
