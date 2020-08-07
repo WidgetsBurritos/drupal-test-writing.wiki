@@ -12,7 +12,7 @@ Before we begin, let's ensure the existing test is working as expected. We can d
 ```bash
 ddev ssh
 cd /var/www/html
-behat features/drupal/cache.feature
+behat
 ```
 
 The response should contain the following text:
