@@ -99,23 +99,16 @@ As you continue to look at your module, you notice that the admin form has some 
 
 ### Running the Tests
 
-Before we begin let's ensure we can run the existing nightwatch test. If this is your first time doing this, you may have some setup work to do: 
-
-```
-cd web/core
-yarn install
-cp -f .env.example .env
-```
-
-Now that the prerequisites are installed you can run the tests with the following command: 
-```
-export DRUPAL_TEST_BASE_URL=http://localhost:8888
-yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch/MyNightwatchTest.js
+Before we begin let's ensure we can run the existing Nightwatch test. 
+```bash
+ddev ssh
+cd /var/www/html/web/core
+yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch
 ```
 
 ### Writing the Test
 
-1. Create a new setup fixture called `web/modules/custom/my_testing_module/tests/src/Nightwatch/fixtures/TestSiteInstallTestScript.php`. This file will be referenced by nightwatch to bootstrap Drupal with the correct modules installed. 
+1. Create a new setup fixture called `web/modules/custom/my_testing_module/tests/src/Nightwatch/fixtures/TestSiteInstallTestScript.php`. This file will be referenced by Nightwatch to bootstrap Drupal with the correct modules installed. 
 2. Add the following code to enable the 
     ```php
     <?php
