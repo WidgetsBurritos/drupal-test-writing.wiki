@@ -31,7 +31,7 @@ Feature: Powered by Drupal
 
 ## Writing the Acceptance Test
 
-1. Create a new file called `features/drupal/my-message.feature`.
+1. Create a new file called `features/drupal/my-message.feature` (Note that this is not installed in your custom module, but rather stored at the top level of your project.)
 2. Define the feature and add a description:
     ```gherkin
     Feature: My Message
