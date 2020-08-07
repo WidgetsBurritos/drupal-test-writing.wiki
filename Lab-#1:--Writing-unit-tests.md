@@ -212,7 +212,7 @@ Before writing any new tests for this class, let's take a look at what is alread
 
    This would end up looking like this: 
    ```php
-    $this->user->expects(**$this->exactly(2)**)
+    $this->user->expects($this->exactly(2))
       ->method('hasPermission')
       ->withConsecutive(
         [$this->equalTo('my super secret privilege')],
