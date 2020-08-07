@@ -77,7 +77,7 @@ To this:
 
 You decide just fixing the problem isn't enough. You want to add unit test coverage to ensure this code doesn't break again. Great decision!
 
-Fortunately, there's already a [Unit/Controller/MyMessageControllerTest](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L10) that covers this class, so we don't have to start from scratch. We want to add tests for the following four conditions:
+Fortunately, there's already a [Unit/Controller/MyMessageControllerTest](/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L10) that covers this class, so we don't have to start from scratch. We want to add tests for the following four conditions:
 
 1. The user only has the `my super secret privilege` permission.
 2. The user only has the `yet another privilege` permission.
@@ -109,13 +109,13 @@ If it doesn't please ensure you followed all of the steps in the [Getting Starte
 ## Reviewing the Existing Tests
 
 Before writing any new tests for this class, let's take a look at what is already here:
-1. [`public function setUp()`](https://github.com/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L32-L64)
+1. [`public function setUp()`](/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L32-L64)
     - `$this->user` is a stub user account that will always show the name "John Doe"
     - `$this->config_factory` is a stub config factory that always returns `FALSE`
     - `$this->logger` is a stub logging service
     - We're also calling `$this->setStringTranslation($this->getStringTranslationStub())`, which is a mechanism for mocking `$this->t()` methods.
-2. [`public function testTitleShowsCurrentUser()`](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L66-L76)
-    - This tests [`MyMessageController::title()`](/WidgetsBurritos/test-d8-site/blob/9e9ce5711f4f291dfd7792cc5f8f8b29499672ed/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php#L115-L120)
+2. [`public function testTitleShowsCurrentUser()`]/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L66-L76)
+    - This tests [`MyMessageController::title()`](/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php#L115-L120)
     - `$controller` is instantiated using the test doubles defined in `setUp()`
     - The same translation stub that we set on `$this` is getting set on `$controller`.
     - We then set the expectation that `$controller->title()` will say 'Hi John Doe.'
