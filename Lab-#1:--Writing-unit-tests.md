@@ -214,15 +214,14 @@ Before writing any new tests for this class, let's take a look at what is alread
    ```php
     $this->user->expects(**$this->exactly(2)**)
       ->method('hasPermission')
-      **->withConsecutive(**
-          **[$this->equalTo('my super secret privilege')],**
-          **[$this->equalTo('yet another privilege')],**
-        **)**
+      ->withConsecutive(
+        [$this->equalTo('my super secret privilege')],
+        [$this->equalTo('yet another privilege')],
+      )
       ->will($this->returnValueMap($map));
     ```
 
-
-We can now repeat these steps for the other three test cases, which should go much quicker now that we've knocked the first one out. 
+8. We can now repeat these steps for the other three test cases, which should go much quicker now that we've knocked the first one out. 
 
 ## Need Assistance?
 
