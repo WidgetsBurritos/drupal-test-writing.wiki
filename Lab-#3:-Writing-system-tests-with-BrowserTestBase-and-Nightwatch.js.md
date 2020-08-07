@@ -144,7 +144,7 @@ yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch
         setupFile: __dirname + '/fixtures/TestSiteInstallTestScript.php',
       })
     ```
-4. Delete the `'Visit the home page and ensure Powered By Drupal is present'` test case as that was merely to confirm nightwatch is working correctly.
+4. Delete the `'Visit the home page and ensure "Skip to main content" is present'` test case as that was merely to confirm nightwatch is working correctly.
 5. Create a new test case by adding this:
     ```javascript
     'Visit the message module settings and toggle log settings': (browser) => {
