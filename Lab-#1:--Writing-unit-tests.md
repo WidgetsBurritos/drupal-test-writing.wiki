@@ -89,7 +89,7 @@ Fortunately, there's already a [Unit/Controller/MyMessageControllerTest](/Widget
 Before we begin, let's ensure the existing test is working as expected. We can do so by running this command:
 ```bash
 ddev ssh
-cd ../
+cd /var/www/html
 php web/core/scripts/run-tests.sh --color --verbose --sqlite /tmp/a.sqlite --class 'Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest'
 ```
 
