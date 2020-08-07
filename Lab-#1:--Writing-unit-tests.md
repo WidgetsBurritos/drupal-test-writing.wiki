@@ -90,7 +90,7 @@ Before we begin, let's ensure the existing test is working as expected. We can d
 ```bash
 ddev ssh
 cd /var/www/html
-php web/core/scripts/run-tests.sh --color --verbose --sqlite /tmp/a.sqlite --class 'Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest'
+php web/core/scripts/run-tests.sh --color --verbose --sqlite /tmp/a.sqlite --non-html --class 'Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest'
 ```
 
 The response should contain the following text:
