@@ -114,7 +114,7 @@ Before writing any new tests for this class, let's take a look at what is alread
     - `$this->config_factory` is a stub config factory that always returns `FALSE`
     - `$this->logger` is a stub logging service
     - We're also calling `$this->setStringTranslation($this->getStringTranslationStub())`, which is a mechanism for mocking `$this->t()` methods.
-2. [`public function testTitleShowsCurrentUser()`]/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L66-L76)
+2. [`public function testTitleShowsCurrentUser()`](/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php#L66-L76)
     - This tests [`MyMessageController::title()`](/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/src/Controller/MyMessageController.php#L115-L120)
     - `$controller` is instantiated using the test doubles defined in `setUp()`
     - The same translation stub that we set on `$this` is getting set on `$controller`.
