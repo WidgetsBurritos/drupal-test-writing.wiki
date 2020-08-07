@@ -104,7 +104,7 @@ Status    Group      Filename          Line Function
 Pass      Other      MyMessageControll   71 Drupal\Tests\my_testing_module\Unit
 ```
 
-If it doesn't please ensure you followed all of the steps in the [Getting Started documentation](https://github.com/WidgetsBurritos/test-d8-site#getting-started)
+If it doesn't please ensure you followed all of the steps in the [Getting Started documentation](https://github.com/WidgetsBurritos/drupal-test-writing#getting-started)
 
 ## Reviewing the Existing Tests
 
