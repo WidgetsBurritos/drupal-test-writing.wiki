@@ -147,64 +147,80 @@ Before writing any new tests for this class, let's take a look at what is alread
     $this->assertEquals($expected, $controller->getMessageForUser($this->user));
     ```
 
-At this point, let's run our tests again. We should see a failure:
-
-```
----- Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest ----
-
-
-Status    Group      Filename          Line Function                            
---------------------------------------------------------------------------------
-Fail      Other      phpunit-259.xml      0 Drupal\Tests\my_testing_module\Unit
-    PHPunit Test failed to complete; Error: PHPUnit 6.5.14 by Sebastian
-    Bergmann and contributors.
+4. At this point, let's run our tests again. We should see a failure:
     
-    Testing
-    Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest
-    .F                                                                  2 / 2
-    (100%)
+    ```
+    ---- Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest ----
     
-    Time: 233 ms, Memory: 6.00MB
     
-    There was 1 failure:
+    Status    Group      Filename          Line Function                            
+    --------------------------------------------------------------------------------
+    Fail      Other      phpunit-259.xml      0 Drupal\Tests\my_testing_module\Unit
+        PHPunit Test failed to complete; Error: PHPUnit 6.5.14 by Sebastian
+        Bergmann and contributors.
+        
+        Testing
+        Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest
+        .F                                                                  2 / 2
+        (100%)
+        
+        Time: 233 ms, Memory: 6.00MB
     
-    1)
-    Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest::testGetMessageForMySuperSecretPrivilegeIsCorrect
-    Failed asserting that two strings are equal.
-    --- Expected
-    +++ Actual
-    @@ @@
-    -'You are logged in.<br>You are special.'
-    +'You are logged in.'
+        There was 1 failure:
+        
+        1)
+        Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest::testGetMessageForMySuperSecretPrivilegeIsCorrect
+        Failed asserting that two strings are equal.
+        --- Expected
+        +++ Actual
+        @@ @@
+        -'You are logged in.<br>You are special.'
+        +'You are logged in.'    
+    ```
     
-```
-
-^ From this we can see that we're missing the `You are special.` string. This is expected because we are just using the generic mock user. It has no special permissions. So we need to add those permissions. To do so, we simply need to add this anywhere above the `$this->getMessageForUser()` method call in the test method.
-
-```php
+5. From this we can see that we're missing the `You are special.` string. This is expected because we are just using the generic mock user. It has no special permissions. So we need to add those permissions. To do so, we simply need to stub the user's `::hasPermission()`. 
+    
+    ```php
+    $map = [
+      ['my super secret privilege', TRUE],
+      ['yet another privilege', FALSE],
+    ];
     $this->user->expects($this->any())
       ->method('hasPermission')
-      ->will($this->returnCallback(
-        function ($permission) {
-          return $permission == 'my super secret privilege';
-        }
-      ));
-```
-
-^ This means that any time the `hasPermission` method is called on our mock user, it will execute the callback defined above. If the permission passed in was `my super secret privilege` it will return `TRUE`, otherwise `FALSE`, simulating a user with only that permission set.
-
-Now if we rerun the tests, we should see two passing tests: 
-
-```
----- Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest ----
-
-
-Status    Group      Filename          Line Function                            
---------------------------------------------------------------------------------
-Pass      Other      MyMessageControll   71 Drupal\Tests\my_testing_module\Unit
+      ->will($this->returnValueMap($map));
+    ```
     
-Pass      Other      MyMessageControll   83 Drupal\Tests\my_testing_module\Unit
-```
+    ^ This means that any time the `hasPermission` method is called on our mock user, it will return a value based on the defined map above. If the parameter passed in is `'my super secret privilege'`, it returns `TRUE`. If it is `'yet another privilege'`, it returns `FALSE`.
+    
+6. Now if we rerun the tests, we should see two passing tests: 
+    
+    ```
+    ---- Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest ----
+    
+    
+    Status    Group      Filename          Line Function                            
+    --------------------------------------------------------------------------------
+    Pass      Other      MyMessageControll   71 Drupal\Tests\my_testing_module\Unit
+        
+    Pass      Other      MyMessageControll   84 Drupal\Tests\my_testing_module\Unit
+    ```
+
+7. Now suppose instead of stubbing the user's `::hasPermission()` method, we wanted to do a full-fledged mock.  We could do so with a few minor changes: 
+
+   1. Change `$this->any()` to `$this->exactly(2)`
+   2. Add `->withConsecutive()` statement, with two rows where each permission is spelled out in the expected sequence
+
+   This would end up looking like this: 
+   ```php
+    $this->user->expects(**$this->exactly(2)**)
+      ->method('hasPermission')
+**      ->withConsecutive(**
+          **[$this->equalTo('my super secret privilege')],**
+          **[$this->equalTo('yet another privilege')],**
+        **)**
+      ->will($this->returnValueMap($map));
+    ```
+
 
 We can now repeat these steps for the other three test cases, which should go much quicker now that we've knocked the first one out. 
 
