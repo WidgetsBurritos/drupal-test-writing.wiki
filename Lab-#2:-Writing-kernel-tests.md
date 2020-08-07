@@ -130,7 +130,7 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
       use UserCreationTrait;
       ```
 
-    - Setup the admin user:
+    - Setup the admin user inside of our test:
       ```php
       // Setup Admin User (UID=1).
       $this->setUpCurrentUser(['uid' => 1]);
