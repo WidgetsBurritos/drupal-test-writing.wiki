@@ -30,7 +30,7 @@ my_testing_module.my_message:
 
 You decide just fixing the problem isn't enough. You want to add functional test coverage to ensure this code doesn't break again. Yet another great move!
 
-Upon digging you discover there's already a functional test present in [`tests/src/Functional/MyFunctionalTest.php`](/test-d8-site/blob/master/web/modules/custom/my_testing_module/tests/src/Functional/MyFunctionalTest.php).
+Upon digging you discover there's already a functional test present in [`tests/src/Functional/MyFunctionalTest.php`](/WidgetsBurritos/drupal-test-writing/blob/9.x/web/modules/custom/my_testing_module/tests/src/Functional/MyFunctionalTest.php).
 
 1. You decide to modify the existing test case to ensure a 200 status code.
 2. You determine you only need one more test case ensuring authenticated users receive a 403 status code.
@@ -55,7 +55,7 @@ Status    Group      Filename          Line Function
 Pass      Other      MyFunctionalTest.   44 Drupal\Tests\my_testing_module\Func
 ```
 
-If it doesn't please ensure you followed all of the steps in the [Getting Started documentation](https://github.com/WidgetsBurritos/test-d8-site#getting-started)
+If it doesn't please ensure you followed all of the steps in the [Getting Started documentation](https://github.com/WidgetsBurritos/drupal-test-writing#getting-started)
 
 ### Writing the Test
 
