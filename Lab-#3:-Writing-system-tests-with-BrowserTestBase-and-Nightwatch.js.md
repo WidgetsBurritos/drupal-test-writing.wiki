@@ -108,7 +108,7 @@ yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch
 
 ### Writing the Test
 
-1. Create a new setup fixture called `web/modules/custom/my_testing_module/tests/src/Nightwatch/fixtures/TestSiteInstallTestScript.php`. This file will be referenced by Nightwatch to bootstrap Drupal with the correct modules installed. 
+1. Create a new setup fixture called `web/modules/custom/my_testing_module/tests/src/Nightwatch/fixtures/TestSiteInstallTestScript.php`. This file will be referenced by Nightwatch to bootstrap Drupal with the correct modules installed. (Note: Once [this core issue](https://www.drupal.org/project/drupal/issues/2974619) is resolved, you won't need to do steps 1 and 2).
 2. Add the following code to enable the 
     ```php
     <?php
