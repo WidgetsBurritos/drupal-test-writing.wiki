@@ -225,4 +225,4 @@ Before writing any new tests for this class, let's take a look at what is alread
 
 ## Need Assistance?
 
-If you're stuck, have a look at [Pull Request #3](https://github.com/WidgetsBurritos/test-d8-site/pull/3)
+If you're stuck, have a look at [Pull Request #2](https://github.com/WidgetsBurritos/drupal-test-writing/pull/2)
