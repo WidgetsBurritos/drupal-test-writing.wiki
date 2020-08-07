@@ -125,11 +125,11 @@ Before writing any new tests for this class, let's take a look at what is alread
 1. Create a new unit test method.
     ```php
     /**
-     * Test super secret privilege returns correct messages.
+     * Confirms controller message is correct for users with my super secret privs.
      *
-     * @cover MyMessageController::getMessageForUser().
+     * @covers \Drupal\my_testing_module\Controller\MyMessageController::getMessageForUser
      */
-    public function testGetMessageForSuperSecretUserShowsCorrectMessages() {
+    public function testGetMessageForMySuperSecretPrivilegeIsCorrect() {
     }
     ```
 2. Instantiate the controller in our test and set the translation stub.
@@ -140,11 +140,12 @@ Before writing any new tests for this class, let's take a look at what is alread
 
 3. Set our expectation. 
     ```php
-    $expected = $this->t('You are logged in.') . '<br>' .
+    $expected =
+      $this->t('You are logged in.') .
+      '<br>' .
       $this->t('You are special.');
-    $this->assertEquals($expected, (string) $controller->getMessageForUser($this->user));
+    $this->assertEquals($expected, $controller->getMessageForUser($this->user));
     ```
-    Tip: By type-casting to a string from TranslatableMarkup object, we make it a little easier to debug our error.
 
 At this point, let's run our tests again. We should see a failure:
 
@@ -168,18 +169,14 @@ Fail      Other      phpunit-259.xml      0 Drupal\Tests\my_testing_module\Unit
     There was 1 failure:
     
     1)
-    Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest::testGetMessageForSuperSecretUserShowsCorrectMessages
+    Drupal\Tests\my_testing_module\Unit\Controller\MyMessageControllerTest::testGetMessageForMySuperSecretPrivilegeIsCorrect
     Failed asserting that two strings are equal.
     --- Expected
     +++ Actual
     @@ @@
-    -&#039;You are logged in.&lt;br&gt;You are special.&#039;
-    +&#039;You are logged in.&#039;
+    -'You are logged in.<br>You are special.'
+    +'You are logged in.'
     
-    /Users/davi0040/github/test-d8-site/web/modules/custom/my_testing_module/tests/src/Unit/Controller/MyMessageControllerTest.php:95
-    
-    FAILURES!
-    Tests: 2, Assertions: 2, Failures: 1.
 ```
 
 ^ From this we can see that we're missing the `You are special.` string. This is expected because we are just using the generic mock user. It has no special permissions. So we need to add those permissions. To do so, we simply need to add this anywhere above the `$this->getMessageForUser()` method call in the test method.
