@@ -190,4 +190,4 @@ yarn test:nightwatch ../modules/custom/my_testing_module/tests/src/Nightwatch
 
 ## Need Assistance?
 
-If you're stuck, have a look at [Pull Request #13](https://github.com/WidgetsBurritos/test-d8-site/pull/13) (but ignore the changes to the Dockerfiles as I was trying to fix something with Github Actions).
+If you're stuck, have a look at [Pull Request #4](https://github.com/WidgetsBurritos/drupal-test-writing/pull/4)
