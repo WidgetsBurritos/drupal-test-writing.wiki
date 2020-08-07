@@ -39,10 +39,8 @@ Upon digging you discover there's already a functional test present in [`tests/s
 
 Before we begin, let's ensure the existing test is working as expected. We can do so by running this command:
 ```bash
-php ./web/core/scripts/run-tests.sh --color --verbose --url http://localhost:8888 --class 'Drupal\Tests\my_testing_module\Functional\MyFunctionalTest'
+php web/core/scripts/run-tests.sh --color --verbose --sqlite /tmp/a.sqlite --non-html --class 'Drupal\Tests\my_testing_module\Functional\MyFunctionalTest'
 ```
-
-_Note: This type we had to add `--url http://localhost:8888` to the command as functional tests require a valid URL base to test against. Passing that parameter into unit/kernel tests is harmless, so you could always write the command as written above. 
 
 The response should contain the following text:
 
