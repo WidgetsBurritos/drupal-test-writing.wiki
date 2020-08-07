@@ -137,8 +137,8 @@ We want to add kernel tests to cover the following eight scenarios (Don't worry.
 12. If we rerun the test again we should see an error like this:
     ```
     Caused by
-    PDOException: SQLSTATE[HY000]: General error: 1 no such table:
-    test10251640.watchdog
+    PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table
+    'db.test49888175watchdog' doesn't exist
     ```
 
     While we installed the `dblog` module previously, we never actually created the database tables. 
