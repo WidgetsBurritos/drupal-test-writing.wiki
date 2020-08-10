@@ -92,6 +92,24 @@ If it doesn't please ensure you followed all of the steps in the [Getting Starte
     Pass      Other      MyFunctionalTest.   55 Drupal\Tests\my_testing_module\Func
     ```
 
+8. So both tests pass, but what you've just realized is by creating two separate tests, it's bootstraps Drupal twice. As functional tests are much slower than other types of test, you're willing to consolidate other multiple scenarios into a single test. To do so, copy this into the first test, follow these steps: 
+    1. Rename `testMessageControllerIsLoadingForAuthenticatedUsers()` to `testMessageControllerProperlyHandlesAccessControls()` as that's a little bit more accurate what we're testing here.
+    2. Move this code into above the `$this->drupalLogin()` line in the original test:
+        ```php
+        $this->drupalGet('my-message');
+        $assert->pageTextContains('You are not authorized to access this page.');
+        $assert->statusCodeEquals(403);
+        ```
+    3. Delete 
+    4. For improved readability, add a comment to each section within the test to provide a plaintext explanation as to what is happening: 
+        ```php
+        // Test unauthenticated users can't access the controller.
+        ```
+        ```php
+        // Test authenticated users can access the controller.
+        ```
+9. Rerun the tests one more time. If you did everything correctly, your tests should still be passing.
+
 ## Part 2: The JavaScript Test
 ### Problem Statement
 
