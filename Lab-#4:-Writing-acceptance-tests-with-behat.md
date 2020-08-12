@@ -18,7 +18,6 @@ behat
 The response should contain the following text:
 
 ```gherkin
-@api
 Feature: Powered by Drupal
 
   Scenario:                                                          # features/drupal/powered-by.feature:4
