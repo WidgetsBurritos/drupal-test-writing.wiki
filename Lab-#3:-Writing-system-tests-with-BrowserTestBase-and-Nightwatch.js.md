@@ -100,7 +100,7 @@ If it doesn't please ensure you followed all of the steps in the [Getting Starte
         $assert->pageTextContains('You are not authorized to access this page.');
         $assert->statusCodeEquals(403);
         ```
-    3. Delete 
+    3. Delete the testMessageControllerDoesntLoadForUnauthenticatedUsers() test method.
     4. For improved readability, add a comment to each section within the test to provide a plaintext explanation as to what is happening: 
         ```php
         // Test unauthenticated users can't access the controller.
