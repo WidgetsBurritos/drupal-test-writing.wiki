@@ -40,7 +40,7 @@ Feature: Powered by Drupal
 3. Add a scenario verifying unauthenticated users:
     ```gherkin
       Scenario: Verified unauthenticated users
-        Given I am on "/my-message"
+        When I am on "/my-message"
         Then the response status code should be 403
         And the response should contain "You are not authorized to access this page."
         And the response should not contain "You are logged in"
@@ -52,7 +52,7 @@ Feature: Powered by Drupal
      ```gherkin
        Scenario: Verify users with "my super secret privilege"
          Given I am logged in as a user with the "my super secret privilege" permission
-         And I am on "/my-message"
+         When I am on "/my-message"
          Then the response status code should be 200
          And the response should contain "You are logged in"
          And the response should contain "You are special"
